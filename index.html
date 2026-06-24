@@ -49,6 +49,7 @@
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
             padding: 24px;
             border: 1px solid rgba(255, 255, 255, 0.6);
+            margin-bottom: 60px;
         }
 
         /* BANNER DE CABECERA */
@@ -130,7 +131,7 @@
             box-shadow: 0 15px 35px rgba(44, 24, 16, 0.1);
         }
 
-        /* CONTENEDOR MULTIMEDIA (PARA IMÁGENES Y VIDEO) */
+        /* CONTENEDOR MULTIMEDIA */
         .card-media {
             width: 100%;
             height: 200px;
@@ -144,7 +145,25 @@
             background-color: #000;
         }
 
-        /* Efecto de lupa al pasar el cursor */
+        .card-media.double-media {
+            display: flex;
+            gap: 4px;
+            background-color: var(--border-soft);
+        }
+
+        .card-media.double-media .media-item {
+            flex: 1;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-media.double-media img, .card-media.double-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
         .card-media::after {
             content: '🔍 Ver en grande';
             position: absolute;
@@ -198,6 +217,27 @@
             font-size: 0.95rem;
             color: var(--text-muted);
             line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .btn-complete {
+            background-color: transparent;
+            border: 1px dashed var(--text-muted);
+            color: var(--text-muted);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: auto;
+            text-align: center;
+        }
+
+        .btn-complete:hover {
+            background-color: var(--primary-dark);
+            color: white;
+            border-style: solid;
         }
 
         .center-divider {
@@ -213,7 +253,7 @@
             z-index: 2;
         }
 
-        /* MODAL VISUALIZADOR MULTIMEDIA FLOTANTE */
+        /* MODAL VISUALIZADOR MULTIMEDIA */
         .media-viewer-modal {
             display: none; 
             position: fixed;
@@ -234,13 +274,13 @@
             opacity: 1;
         }
 
-        /* Contenedores para lo que se renderice dentro del modal */
         .modal-container {
             max-width: 85%;
             max-height: 85vh;
             display: flex;
             justify-content: center;
             align-items: center;
+            gap: 20px;
         }
 
         .modal-container img, .modal-container video {
@@ -268,7 +308,107 @@
             z-index: 10000;
         }
 
-        /* RESPONSIVIDAD */
+        /* BOTÓN FLOTANTE AGREGAR TARJETA */
+        .add-card-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-dark);
+            color: var(--bg-canvas);
+            border: none;
+            border-radius: 50%;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            z-index: 999;
+        }
+
+        .add-card-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+            background-color: #4a2d1f;
+        }
+
+        /* FORMULARIO VENTANA MODAL PARA NUEVAS TARJETAS */
+        .form-modal {
+            display: none;
+            position: fixed;
+            z-index: 10001;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+        }
+        .form-modal.active { display: flex; }
+        .form-container {
+            background-color: var(--bg-canvas);
+            padding: 30px;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 1px solid var(--border-soft);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .form-container h3 {
+            font-family: var(--font-title);
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            font-size: 1.6rem;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .form-group input, .form-group textarea {
+            padding: 10px;
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            font-family: var(--font-body);
+            background-color: #fcf8f0;
+            color: var(--primary-dark);
+            outline: none;
+        }
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .btn-cancel {
+            background: none;
+            border: 1px solid var(--border-soft);
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            color: var(--text-muted);
+        }
+        .btn-submit {
+            background-color: var(--primary-dark);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-weight: 500;
+        }
+
         @media screen and (max-width: 768px) {
             body { padding: 10px; }
             .main-card { padding: 15px; border-radius: 24px; }
@@ -279,10 +419,15 @@
             .timeline-box { width: 100%; }
             .card-media { height: 180px; }
             .center-divider { display: none; }
+            .add-card-btn { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 1.6rem; }
         }
     </style>
 </head>
 <body>
+
+    <audio id="bgMusic" loop>
+        <source src="Misty.mp3" preload="auto" type="audio/mpeg">
+    </audio>
 
     <div class="main-card">
         <header class="hero-banner">
@@ -291,8 +436,7 @@
             </div>
         </header>
 
-        <main class="timeline">
-            
+        <main class="timeline" id="timelineContainer">
             <div class="timeline-row">
                 <section class="timeline-box">
                     <div class="card-media">
@@ -306,22 +450,190 @@
                     <p>Aún recuerdo ese día. Ese día cambió todo para mí por completo, iniciando esta hermosa historia que hoy celebra 2 años y 4 meses.</p>
                 </section>
 
-                <div class="center-divider">🔑</div>
+                <div class="center-divider">✨</div>
 
                 <section class="timeline-box">
                     <div class="card-media">
-                        <img src="Cita.jpeg" alt="Nuestra primera cita">
+                        <img src="Anillos.jpeg" alt="Momento Especial 1">
                     </div>
-                    <h2>Nuestra noche perfecta</h2>
+                    <h2>Una promesa de amor</h2>
                     <div class="date-container">
                         <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                        <span>28 de Febrero de 2026</span>
+                        <span>13 de marzo de 2024</span>
                     </div>
-                    <p>Ese día estaba perfecto, y al ver tu sonrisa pude sentir una paz increíble. Fue el momento exacto donde supe que siempre seras tú.</p>
+                    <p>Mirar nuestras manos juntas y ver este reflejo de nuestro amor me llena el corazón de felicidad. Es la prueba de que nuestros caminos ya están unidos en un solo viaje.</p>
                 </section>
             </div>
 
             <div class="timeline-row">
+                <section class="timeline-box">
+                    <div class="card-media">
+                        <img src="pulceras.jpeg" alt="Momento Especial 2">
+                    </div>
+                    <h2>Dos mitades encontradas</h2>
+                    <div class="date-container">
+                        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <span>14 de Noviembre de 2024</span>
+                    </div>
+                    <p>Un pequeño detalle que nos recuerda que somos el balance perfecto. Tú eres mi calma, yo soy tu impulso, y juntos formamos el mejor equipo que se complementa todos los días con puro amor.</p>
+                </section>
+
+                <div class="center-divider">❤️</div>
+
+                <section class="timeline-box">
+                    <div class="card-media">
+                        <img src="dedos.jpeg" alt="Momento Especial 3">
+                    </div>
+                    <h2>Dibujando un momento</h2>
+                    <div class="date-container">
+                        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <span>24 de Noviembre de 2024</span>
+                    </div>
+                    <p>Esos momentos espontáneos donde convertimos cualquier detalle sencillo en una razón para reír juntos. Dos caritas que representan perfectamente la alegría, la diversión y la bonita conexión que nos une.</p>
+                </section>
+            </div>
+
+            <div class="timeline-row">
+                <section class="timeline-box">
+                    <div class="card-media">
+                        <img src="beso.jpeg" alt="Momento Especial 4">
+                    </div>
+                    <h2>Un beso especial</h2>
+                    <div class="date-container">
+                        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <span>12 de Enero de 2025</span>
+                    </div>
+                    <p>Es ese momento donde todo se detiene y el mundo gira alrededor de nosotros. Un beso que dice más que mil palabras, un instante que atesora nuestro amor en un solo segundo.</p>
+                </section>
+
+                <div class="center-divider">🌹</div>
+
+                <section class="timeline-box">
+                    <div class="card-media">
+                        <img src="merada.jpeg" alt="Momento Especial 5">
+                    </div>
+                    <h2>2 años a tu lado MI AMOR!!</h2>
+                    <div class="date-container">
+                        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <span>10 de Febrero de 2025</span>
+                    </div>
+                    <p>Dos años enteros de coleccionar momentos inolvidables, abrazos que curan todo y un amor que crece cada día más. Gracias por hacer que cada segundo a tu lado valga completamente la pena.</p>
+                </section>
+            </div>
+
+            <div class="timeline-row">
+                <section class="timeline-box">
+                    <div class="card-media">
+                        <img src="casa.jpeg" alt="Momento Especial 6">
+                    </div>
+                    <h2>Tu sonrisa, mi felicidadr</h2>
+                    <div class="date-container">
+                        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <span>28 de Marzo de 2025</span>
+                    </div>
+                    <p>Una foto que guarda la esencia de lo que somos: cariño, risas compartidas y un amor real que crece día con día. Gracias por ser mi alegría diaria.</p>
+                </section>
+
+                <div class="center-divider">✈️</div>
+
+                <section class="timeline-box">
+                    <div class="card-media">
+                        <img src="corazon.jpeg" alt="Momento Especial 7">
+                    </div>
+                    <h2>Una marca de nuestro amor</h2>
+                    <div class="date-container">
+                        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <span>22 de Mayo de 2025</span>
+                    </div>
+                    <p>Esa noche estuvo llena de risas y de pequeños detalles que solo nosotros entendemos. Un momento único sellado con una marca especial que demuestra lo fuerte que es nuestra conexión.</p>
+                </section>
+            </div>
+
+            <div class="timeline-row">
+                <section class="timeline-box">
+                    <div class="card-media">
+                        <img src="caritas.jpeg" alt="Momento Especial 8">
+                    </div>
+                    <h2>Una noche de nosotros</h2>
+                    <div class="date-container">
+                        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <span>24 de Mayo de 2025</span>
+                    </div>
+                    <p>En la penumbra, no necesitamos nada más. Estar así de cerquita es recordar que los mejores momentos son los más simples.</p>
+                </section>
+
+                <div class="center-divider">✨</div>
+
+                <section class="timeline-box">
+                    <div class="card-media">
+                        <video src="Manos.mp4" autoplay muted loop playsinline></video>
+                    </div>
+                    <h2>Etre lazados para siempre</h2>
+                    <div class="date-container">
+                        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <span>20 de Junio de 2025</span>
+                    </div>
+                    <p>Una noche cualquiera se convirtió en el recuerdo más bonito al entrelazar nuestros dedos. Desde ese instante supe que serías mi persona favorita en el mundo.</p>
+                </section>
+            </div>
+
+            <div class="timeline-row">
+                <section class="timeline-box">
+                    <div class="card-media">
+                        <img src="Happy_Birthday.jpeg" alt="Momento Especial 10">
+                    </div>
+                    <h2>¡Feliz Cumpleaños!</h2>
+                    <div class="date-container">
+                        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <span>27 de Julio de 2025</span>
+                    </div>
+                    <p>Un día hermoso dedicado por completo a festejar a mi persona favorita en el mundo. Me hace inmensamente feliz poder estar a tu lado en tu cumpleaños y recordarte lo mucho que te amo y lo afortunado que soy de tenerte.</p>
+                </section>
+
+                <div class="center-divider">🍿</div>
+
+                <section class="timeline-box">
+                    <div class="card-media">
+                        <img src="playa.jpeg" alt="Momento Especial 11">
+                    </div>
+                    <h2>Una tarde cualquiera</h2>
+                    <div class="date-container">
+                        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <span>15 de Diciembre de 2025</span>
+                    </div>
+                    <p>Un momento lleno de calma donde el mundo se detiene por completo. Estar a tu lado, sentir tu cercanía y compartir este instante de paz me recuerda que tus brazos siempre serán mi refugio y el lugar donde más feliz me siento.</p>
+                </section>
+            </div>
+
+            <div class="timeline-row">
+                <section class="timeline-box">
+                    <div class="card-media">
+                        <img src="Cumple.jpeg" alt="Momento Especial 20">
+                    </div>
+                    <h2>Juntos en un momento especial</h2>
+                    <div class="date-container">
+                        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <span>26 de Abril de 2026</span>
+                    </div>
+                    <p>Ese día estaba perfecto, y tu estabas hermosa como siempre. Fue el momento exacto donde supe que tenia a la persona increíble.</p>
+                </section>
+
+                <div class="center-divider">🔑</div>
+
+                <section class="timeline-box">
+                    <div class="card-media">
+                        <img src="noche.jpeg" alt="Nuestra primera cita">
+                    </div>
+                    <h2>Una noche juntos</h2>
+                    <div class="date-container">
+                        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <span>8 de Mayo de 2026</span>
+                    </div>
+                    <p>Esa noche fue mágica, tu sonrisa y tu compañía hicieron que todo fuera perfecto.</p>
+                </section>
+            </div>
+
+            <div class="timeline-row" id="lastRow">
                 <section class="timeline-box">
                     <div class="card-media">
                         <img src="Paseo 1.jpeg" alt="Un año de puro amor">
@@ -348,61 +660,388 @@
                     <p>Llegamos a este increíble hito. Dos años enteros de crecimiento mutuo, complicidad y una felicidad que se renueva cada mañana. Haz clic para expandir nuestro momento especial.</p>
                 </section>
             </div>
-
         </main>
+    </div>
+
+    <button class="add-card-btn" id="addCardBtn" title="Agregar más momentos">+</button>
+
+    <div class="form-modal" id="formModal">
+        <div class="form-container">
+            <h3 id="modalFormTitle">Nuevo Momento</h3>
+            <div id="formFieldsContainer">
+                <div class="form-group" id="groupTitle">
+                    <label for="inputTitle">Título del momento:</label>
+                    <input type="text" id="inputTitle" placeholder="Ej. Nuestro viaje juntos">
+                </div>
+                <div class="form-group" id="groupDate">
+                    <label for="inputDate">Fecha:</label>
+                    <input type="text" id="inputDate" placeholder="Ej. 15 de Julio de 2026">
+                </div>
+                <div class="form-group" id="groupDesc">
+                    <label for="inputDesc">Descripción:</label>
+                    <textarea id="inputDesc" rows="3" placeholder="Cuéntame qué pasó este día..."></textarea>
+                </div>
+                <div class="form-group" id="groupFile1">
+                    <label for="inputFile1" id="labelFile1">Seleccionar Foto o Video 1:</label>
+                    <input type="file" id="inputFile1" accept="image/*,video/*">
+                </div>
+                <div class="form-group" id="groupFile2">
+                    <label for="inputFile2">Seleccionar Foto o Video 2 (Opcional):</label>
+                    <input type="file" id="inputFile2" accept="image/*,video/*">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="inputPassword">Clave Secreta de Amor:</label>
+                <input type="password" id="inputPassword" placeholder="Solo tú y ella la saben..." required>
+            </div>
+            <div class="form-actions">
+                <button class="btn-cancel" id="btnCancel">Cancelar</button>
+                <button class="btn-submit" id="btnSubmit">Agregar</button>
+            </div>
+        </div>
     </div>
 
     <div class="media-viewer-modal" id="mediaViewer">
         <span class="close-modal-btn">&times;</span>
-        <div class="modal-container" id="modalContainer">
-            </div>
+        <div class="modal-container" id="modalContainer"></div>
     </div>
 
-    <script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, query, orderBy, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // ==========================================
+        // ⚠️ CONFIGURACIONES DE CONSOLA FIREBASE
+        // ==========================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyAM1DcZ8f0z5492XkAXAsexeQilKWEtwdo",
+            authDomain: "album-nuestar-historia.firebaseapp.com",
+            projectId: "album-nuestar-historia",
+            storageBucket: "album-nuestar-historia.firebasestorage.app",
+            messagingSenderId: "1078595075770",
+            appId: "1:1078595075770:web:c331d99adfe95bde5ccc83"
+        };
+
+        // ==========================================
+        // ☁️ CONFIGURACIÓN DE CLOUDINARY
+        // ==========================================
+        const CLOUDINARY_CLOUD_NAME = "wyrxapa5"; 
+        const CLOUDINARY_UPLOAD_PRESET = "ALBUN-NUESTRA-HISTORIA"; 
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Selectores
         const modal = document.getElementById('mediaViewer');
         const modalContainer = document.getElementById('modalContainer');
-        const mediaContainers = document.querySelectorAll('.card-media');
+        const timelineContainer = document.getElementById('timelineContainer');
+        const addCardBtn = document.getElementById('addCardBtn');
+        const bgMusic = document.getElementById('bgMusic');
+        const formModal = document.getElementById('formModal');
+        const btnCancel = document.getElementById('btnCancel');
+        const btnSubmit = document.getElementById('btnSubmit');
 
-        mediaContainers.forEach(container => {
+        const modalFormTitle = document.getElementById('modalFormTitle');
+        const inputTitle = document.getElementById('inputTitle');
+        const inputDate = document.getElementById('inputDate');
+        const inputDesc = document.getElementById('inputDesc');
+        const inputFile1 = document.getElementById('inputFile1');
+        const inputFile2 = document.getElementById('inputFile2');
+        const inputPassword = document.getElementById('inputPassword');
+
+        // Estado del formulario: "create" para nueva tarjeta, "complete" para actualizar la segunda foto
+        let formMode = "create"; 
+        let targetMomentId = null; 
+
+        window.addEventListener('DOMContentLoaded', () => {
+            bgMusic.play().catch(() => {
+                document.body.addEventListener('click', () => {
+                    bgMusic.play();
+                }, { once: true });
+            });
+            loadMoments();
+        });
+
+        function setupMediaClick(container) {
             container.addEventListener('click', () => {
-                // Limpiamos lo que haya en el contenedor del modal
                 modalContainer.innerHTML = '';
-                
-                // Buscamos si dentro hay un tag <img> o <video>
-                const imgElement = container.querySelector('img');
-                const videoElement = container.querySelector('video');
+                const images = container.querySelectorAll('img');
+                const videos = container.querySelectorAll('video');
 
-                if (imgElement) {
-                    // Si es una imagen, creamos un clon de imagen para el modal
+                images.forEach(img => {
                     const cloneImg = document.createElement('img');
-                    cloneImg.src = imgElement.src;
-                    cloneImg.alt = imgElement.alt;
+                    cloneImg.src = img.src;
+                    cloneImg.alt = img.alt;
                     modalContainer.appendChild(cloneImg);
-                } else if (videoElement) {
-                    // Si es un video, creamos un clon de video pero le añadimos CONTROLES 
-                    // para que en grande pueda subir el volumen o pausarlo a gusto
+                });
+
+                videos.forEach(video => {
                     const cloneVideo = document.createElement('video');
-                    cloneVideo.src = videoElement.src;
+                    cloneVideo.src = video.src;
                     cloneVideo.autoplay = true;
                     cloneVideo.loop = true;
                     cloneVideo.playsinline = true;
-                    cloneVideo.controls = true; // Permite pausar y desmutear al expandirse
+                    cloneVideo.controls = true; 
                     modalContainer.appendChild(cloneVideo);
-                }
-
+                });
                 modal.classList.add('active');
             });
-        });
+        }
 
-        // Cierra el modal al hacer clic en el fondo
+        document.querySelectorAll('.card-media').forEach(setupMediaClick);
+
         modal.addEventListener('click', (e) => {
-            // Evita que se cierre si haces clic directamente dentro del video ampliado
             if (e.target === modal || e.target.classList.contains('close-modal-btn')) {
                 modal.classList.remove('active');
-                modalContainer.innerHTML = ''; // Limpia el contenido para pausar cualquier video en segundo plano
+                modalContainer.innerHTML = ''; 
             }
         });
-    </script>
 
+        addCardBtn.addEventListener('click', () => {
+            formMode = "create";
+            modalFormTitle.innerText = "Nuevo Momento";
+            document.getElementById('groupTitle').style.display = 'flex';
+            document.getElementById('groupDate').style.display = 'flex';
+            document.getElementById('groupDesc').style.display = 'flex';
+            document.getElementById('groupFile2').style.display = 'flex';
+            document.getElementById('labelFile1').innerText = "Seleccionar Foto o Video 1:";
+            formModal.classList.add('active');
+        });
+
+        btnCancel.addEventListener('click', () => {
+            formModal.classList.remove('active');
+            clearForm();
+        });
+
+        function clearForm() {
+            inputTitle.value = '';
+            inputDate.value = '';
+            inputDesc.value = '';
+            inputFile1.value = '';
+            inputFile2.value = '';
+            inputPassword.value = '';
+            targetMomentId = null;
+        }
+
+        // Función para procesar y enviar las subidas a Cloudinary usando Fetch API REST
+        async function uploadToCloudinary(file) {
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+
+            const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/upload`, {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) {
+                throw new Error("Error al comunicarse con el servidor de Cloudinary");
+            }
+
+            const data = await response.json();
+            return {
+                url: data.secure_url,
+                isVideo: data.resource_type === 'video'
+            };
+        }
+
+        // CONSTRUCCIÓN VISUAL DINÁMICA
+        function renderCardHTML(id, title, date, desc, url1, isVideo1, url2, isVideo2) {
+            const newBox = document.createElement('section');
+            newBox.className = 'timeline-box';
+            newBox.id = `moment-${id}`;
+            
+            let hasSecondMedia = (url2 && url2 !== "");
+            let mediaClass = hasSecondMedia ? "card-media double-media" : "card-media";
+
+            let mediaHtml1 = isVideo1 
+                ? `<div class="media-item"><video src="${url1}" autoplay muted loop playsinline></video></div>` 
+                : `<div class="media-item"><img src="${url1}" alt="${title}"></div>`;
+
+            let mediaHtml2 = "";
+            if (hasSecondMedia) {
+                mediaHtml2 = isVideo2 
+                    ? `<div class="media-item"><video src="${url2}" autoplay muted loop playsinline></video></div>` 
+                    : `<div class="media-item"><img src="${url2}" alt="${title}"></div>`;
+            }
+
+            newBox.innerHTML = `
+                <div class="${mediaClass}">
+                    ${mediaHtml1}
+                    ${mediaHtml2}
+                </div>
+                <h2>${title}</h2>
+                <div class="date-container">
+                    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <span>${date}</span>
+                </div>
+                <p>${desc}</p>
+                ${!hasSecondMedia ? `<button class="btn-complete" data-id="${id}">Completar momento (Subir foto 2)</button>` : ''}
+            `;
+
+            setupMediaClick(newBox.querySelector('.card-media'));
+
+            // Escuchador para completar la tarjeta con el segundo archivo
+            if (!hasSecondMedia) {
+                newBox.querySelector('.btn-complete').addEventListener('click', (e) => {
+                    formMode = "complete";
+                    targetMomentId = e.target.getAttribute('data-id');
+                    modalFormTitle.innerText = "Completar Momento";
+                    document.getElementById('groupTitle').style.display = 'none';
+                    document.getElementById('groupDate').style.display = 'none';
+                    document.getElementById('groupDesc').style.display = 'none';
+                    document.getElementById('groupFile2').style.display = 'none';
+                    document.getElementById('labelFile1').innerText = "Seleccionar Foto o Video 2:";
+                    formModal.classList.add('active');
+                });
+            }
+
+            const rows = timelineContainer.querySelectorAll('.timeline-row');
+            const lastRow = rows[rows.length - 1];
+            const boxesInLastRow = lastRow ? lastRow.querySelectorAll('.timeline-box') : [];
+
+            if (lastRow && boxesInLastRow.length === 1) {
+                const divider = document.createElement('div');
+                divider.className = 'center-divider';
+                divider.innerText = '✨';
+                lastRow.appendChild(divider);
+                lastRow.appendChild(newBox);
+            } else {
+                const newRow = document.createElement('div');
+                newRow.className = 'timeline-row';
+                newRow.appendChild(newBox);
+                timelineContainer.appendChild(newRow);
+            }
+        }
+
+        // ACCIÓN: VALIDAR CONTRASEÑA, GUARDAR O ACTUALIZAR EN FIREBASE
+        btnSubmit.addEventListener('click', async () => {
+            const password = inputPassword.value.trim();
+
+            if (!password) {
+                alert("Por favor, introduce la clave secreta.");
+                return;
+            }
+
+            // Cambia "NUESTRA_FECHA_SECRETA" por tu contraseña deseada
+            if (password !== "10022024") {
+                alert("⚠️ ¡Clave incorrecta! Solo los creadores de esta historia pueden añadir momentos. ❤️");
+                return;
+            }
+
+            if (formMode === "create") {
+                const title = inputTitle.value.trim();
+                const date = inputDate.value.trim();
+                const desc = inputDesc.value.trim();
+                const file1 = inputFile1.files[0];
+                const file2 = inputFile2.files[0];
+
+                if (!title || !date || !desc || !file1) {
+                    alert("Por favor, rellena los campos obligatorios y selecciona al menos el primer archivo.");
+                    return;
+                }
+
+                btnSubmit.innerText = "Subiendo...";
+                btnSubmit.disabled = true;
+
+                try {
+                    // Cargar primer archivo a Cloudinary
+                    const res1 = await uploadToCloudinary(file1);
+
+                    let url2 = "";
+                    let isVideo2 = false;
+
+                    // Cargar segundo archivo si fue provisto
+                    if (file2) {
+                        const res2 = await uploadToCloudinary(file2);
+                        url2 = res2.url;
+                        isVideo2 = res2.isVideo;
+                    }
+
+                    const docRef = await addDoc(collection(db, "momentos"), {
+                        title: title,
+                        date: date,
+                        desc: desc,
+                        url1: res1.url,
+                        isVideo1: res1.isVideo,
+                        url2: url2,
+                        isVideo2: isVideo2,
+                        createdAt: Date.now()
+                    });
+
+                    renderCardHTML(docRef.id, title, date, desc, res1.url, res1.isVideo, url2, isVideo2);
+                    formModal.classList.remove('active');
+                    clearForm();
+
+                } catch (error) {
+                    console.error("Error al subir a Cloudinary/Firebase:", error);
+                    alert("Hubo un problema al guardar el momento.");
+                } finally {
+                    btnSubmit.innerText = "Agregar";
+                    btnSubmit.disabled = false;
+                }
+
+            } else if (formMode === "complete") {
+                const file2 = inputFile1.files[0]; 
+
+                if (!file2) {
+                    alert("Por favor, selecciona el archivo pendiente para completar este recuerdo.");
+                    return;
+                }
+
+                btnSubmit.innerText = "Completando...";
+                btnSubmit.disabled = true;
+
+                try {
+                    // Cargar archivo complementario a Cloudinary
+                    const resComplement = await uploadToCloudinary(file2);
+
+                    const momentDocRef = doc(db, "momentos", targetMomentId);
+                    await updateDoc(momentDocRef, {
+                        url2: resComplement.url,
+                        isVideo2: resComplement.isVideo
+                    });
+
+                    formModal.classList.remove('active');
+                    clearForm();
+                    
+                    // Recargar la vista limpia desde base de datos reflejando el bloqueo definitivo
+                    timelineContainer.innerHTML = "";
+                    loadMoments();
+
+                } catch (error) {
+                    console.error("Error al actualizar la tarjeta:", error);
+                    alert("Hubo un problema al añadir el segundo archivo.");
+                } finally {
+                    btnSubmit.innerText = "Agregar";
+                    btnSubmit.disabled = false;
+                }
+            }
+        });
+
+        // LEER ELEMENTOS DESDE FIRESTORE
+        async function loadMoments() {
+            try {
+                const q = query(collection(db, "momentos"), orderBy("createdAt", "asc"));
+                const querySnapshot = await getDocs(q);
+                
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    renderCardHTML(
+                        doc.id,
+                        data.title, 
+                        data.date, 
+                        data.desc, 
+                        data.url1, 
+                        data.isVideo1, 
+                        data.url2, 
+                        data.isVideo2
+                    );
+                });
+            } catch (error) {
+                console.error("Error al cargar momentos:", error);
+            }
+        }
+    </script>
 </body>
 </html>
